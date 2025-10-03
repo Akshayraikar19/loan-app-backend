@@ -22,11 +22,14 @@ const port = process.env.PORT
 //app.use(cors());
 
 const corsOptions = {
-    origin: 'http://localhost:3000', // Your React app's URL
-    credentials: true, // Allow credentials
-  };
-  
-  app.use(cors(corsOptions));
+  origin: [
+    'http://localhost:3000', // For local development
+    'https://loan-app-frontend-lac.vercel.app' // Your Vercel frontend URL
+  ],
+  credentials: true, // Allow cookies/credentials
+};
+
+app.use(cors(corsOptions));
 
 // const allowedOrigins = [
 //     'http://localhost:3000', // Local development
